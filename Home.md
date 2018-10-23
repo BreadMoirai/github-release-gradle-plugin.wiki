@@ -13,6 +13,8 @@
 [releaseAssets](#releaseassets) 
 [overwrite](#overwrite)  
 
+[Examples](#examples)
+
 For every field, it may be set using any of the following methods
 ```groovy
 githubRelease {
@@ -254,5 +256,15 @@ githubRelease {
     }
   }
   return result
+}
+```
+
+# Examples
+Minimal configuration
+```groovy
+githubRelease {
+  token getProperty('github.token')
+  FilenameFilter filter = { dir, filename -> filename.contains(project.version) }
+  releaseAssets = jar.destinationDir.listFiles filter 
 }
 ```
