@@ -13,6 +13,22 @@
 [releaseAssets](#releaseassets) 
 [overwrite](#overwrite)  
 
+For every field, it may be set using any of the following methods
+```groovy
+githubRelease {
+  // standard method call
+  field 'value'
+  field('value')  
+  setField 'value'
+  setField('value')
+  field = 'value'
+  
+  // using a closure for deferred computations
+  field { getValue() }
+  setField { getValue() }
+}
+```
+
 ## owner
 ```groovy
 githubRelease {
@@ -158,7 +174,7 @@ githubRelease {
 `executable` is set to `'git'` by default as the changelog makes a call to `git rev-list` to retrieve a list of past commits. If the `git` executable is not available in the Path, the path to the executable must be set.  
 `currentCommit` identifies the most recent commit tied to this release. By default, it is set to `'Head'`.  
 `lastCommit` identifies the oldest commit that should be included. By default, this will make a call to the Github API and look for the most recent release before the current one and use that release's targetCommitish.  
-`options` is a list of strings that is passed to the `git rev-list` command. By default, this is set as `["--format=oneline", "--abbrev-commit", "--max-count=50"]'
+`options` is a list of strings that is passed to the `git rev-list` command. By default, this is set as `["--format=oneline", "--abbrev-commit", "--max-count=50"]`
 ```groovy
 githubRelease {
   body changelog {
@@ -178,3 +194,65 @@ githubRelease {
 }
 ```
 
+## draft
+A boolean to mark this release as a draft or not.
+By default, this value is set to `false`.
+```groovy
+githubRelease {
+  draft false
+}
+```
+
+## prerelease
+A boolean to mark this release as a prerelease or not.
+By default, this value is set to `false`.
+```groovy
+githubRelease {
+  prerelease false
+}
+```
+
+## releaseAssets
+This is a FileCollection of the files that you would like to upload with your release.
+```groovy
+githubRelease {
+  releaseAssets.from('build/libs')
+
+  
+  FilenameFilter filter = { dir, filename -> filename.contains(project.version) }
+  releaseAssets = jar.destinationDir.listFiles filter 
+}
+
+## overwrite
+This field is used to determine if any existing releases should be overwritten or not.
+```groovy
+githubRelease {
+  overwrite true
+
+  overwrite {
+    def result = null
+    new SwingBuilder().edt {
+    dialog(modal: true,
+      title: 'Overwrite Existing',
+      alwaysOnTop: true,
+      resizable: false,
+      locationRelativeTo: null,
+      pack: true,
+      show: true
+    ) {
+      vbox {
+        label(text: 'An existing Github release has been found. Would you like to delete it?')
+        button(defaultButton: true, text: 'Yes', actionPerformed: {
+          result = true
+          dispose()
+        })
+        button(text: 'No', actionPerformed: {
+          result = false
+          dispose()
+        })
+      }
+    }
+  }
+  return result
+}
+```
