@@ -57,6 +57,46 @@ githubRelease {
 ```
 
 ## authorization
+```groovy
+githubRelease {
+  token 'TOKEN'
+  token { 'TOKEN' }
+  token = 'TOKEN'
+  setToken('TOKEN')
+
+  authorization 'Token TOKEN'
+  ...
+
+  authorization 'Basic ' + Base64.encoder.encodeToString('username:password'.bytes)
+  ...
+
+  authorization {
+    def result = null
+    new SwingBuilder().edt {
+      dialog(modal: true, 
+          title: 'Login to Github', 
+          alwaysOnTop: true, 
+          resizable: false, 
+          locationRelativeTo: null, 
+          pack: true, 
+          show: true
+      ) {
+        vbox {
+          label(text: "username")
+          def username = textField()
+          label(text: "password")
+          def password = passwordField()
+          button(defaultButton: true, text: 'Login', actionPerformed: {
+            result = 'Basic ' + Base64.encoder.encodeToString("$username.text:$password.password".bytes)
+            dispose()
+          })
+        }
+      }
+    }
+    return result
+  }
+}
+```
 
 
 
