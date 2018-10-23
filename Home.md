@@ -3,9 +3,9 @@
 ## Fields
 [owner](#owner)  
 [repo](#repo)  
-[authorization](#authorization)
+[authorization](#authorization)  
 [tagName](#tagName)  
-[targetCommitish](#targetCommitish)
+[targetCommitish](#targetCommitish)  
 [releaseName](#releaseName)  
 [body](#body)  
 [draft](#draft)  
