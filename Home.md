@@ -4,13 +4,13 @@
 [owner](#owner)  
 [repo](#repo)  
 [authorization](#authorization)  
-[tagName](#tagName)  
-[targetCommitish](#targetCommitish)  
-[releaseName](#releaseName)  
+[tagName](#tagname)  
+[targetCommitish](#targetcommitish)  
+[releaseName](#releasename)  
 [body](#body)  
 [draft](#draft)  
 [prerelease](#prerelease)  
-[releaseAssets](#releaseAssets) 
+[releaseAssets](#releaseassets) 
 [overwrite](#overwrite)  
 
 ## owner
