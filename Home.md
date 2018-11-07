@@ -10,7 +10,7 @@
 [body](#body)  
 [draft](#draft)  
 [prerelease](#prerelease)  
-[releaseAssets](#releaseassets) 
+[releaseAssets](#releaseassets)  
 [overwrite](#overwrite)  
 
 [Examples](#examples)
