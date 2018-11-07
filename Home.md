@@ -224,6 +224,7 @@ githubRelease {
   FilenameFilter filter = { dir, filename -> filename.contains(project.version) }
   releaseAssets = jar.destinationDir.listFiles filter 
 }
+```
 
 ## overwrite
 This field is used to determine if any existing releases should be overwritten or not.
