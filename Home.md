@@ -1,17 +1,17 @@
 # Configuration
 
 ## Fields
-[owner](#owner)  
-[repo](#repo)  
-[authorization](#authorization)  
-[tagName](#tagname)  
-[targetCommitish](#targetcommitish)  
-[releaseName](#releasename)  
-[body](#body)  
-[draft](#draft)  
-[prerelease](#prerelease)  
-[releaseAssets](#releaseassets)  
-[overwrite](#overwrite)  
+- [owner](#owner)  
+- [repo](#repo)  
+- [authorization](#authorization)  
+- [tagName](#tagname)  
+- [targetCommitish](#targetcommitish)  
+- [releaseName](#releasename)  
+- [body](#body)  
+- [draft](#draft)  
+- [prerelease](#prerelease)  
+- [releaseAssets](#releaseassets)  
+- [overwrite](#overwrite)  
 
 [Examples](#examples)
 
