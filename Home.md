@@ -262,7 +262,7 @@ githubRelease {
 ```
 
 ## allowUploadToExisting
-This field is mutually exclusive to [`overwrite`](#overwrite). If a release already exists, this option will only upload [`releaseAssets`](#releaseAssets) assets to that release. If [`overwrite`](#overwrite) is set to `true`, then [`overwrite`](#overwrite) takes precedence and this field is ignored.
+This field is mutually exclusive to [`overwrite`](#overwrite). If a release already exists, this option will only upload [`releaseAssets`](#releaseAssets) assets to that release. If [`overwrite`](#overwrite) is set to `true`, then [`overwrite`](#overwrite) takes precedence and this field is ignored. By default, this value is set to `false`.
 ```groovy
 githubRelease {
   allowUploadToExisting true
