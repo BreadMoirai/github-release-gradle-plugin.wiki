@@ -12,7 +12,7 @@
 - [prerelease](#prerelease)  
 - [releaseAssets](#releaseassets)  
 - [overwrite](#overwrite)  
-- [allowUploadToExisting](#allowUploadToExisting)  
+- [allowUploadToExisting](#allowUploadToExisting)  (since 2.2.2)
 
 [Examples](#examples)
 
