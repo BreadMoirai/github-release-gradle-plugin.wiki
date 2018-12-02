@@ -12,6 +12,7 @@
 - [prerelease](#prerelease)  
 - [releaseAssets](#releaseassets)  
 - [overwrite](#overwrite)  
+- [allowUploadToExisting](#allowUploadToExisting)  
 
 [Examples](#examples)
 
@@ -257,6 +258,14 @@ githubRelease {
     }
   }
   return result
+}
+```
+
+## allowUploadToExisting
+This field is mutually exclusive to (`overwrite`)[#overwrite]. If a release already exists, this option will only upload (`releaseAssets`)[#releaseAssets] assets to that release. If (`overwrite`)[#overwrite] is set to `true`, then (`overwrite`)[#overwrite] takes precedence and this field is ignored.
+```groovy
+githubRelease {
+  allowUploadToExisting true
 }
 ```
 
