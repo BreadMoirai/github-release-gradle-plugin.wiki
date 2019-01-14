@@ -256,8 +256,9 @@ githubRelease {
         })
       }
     }
-  }
   return result
+  }
+
 }
 ```
 
