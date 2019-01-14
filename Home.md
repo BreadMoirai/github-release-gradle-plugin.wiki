@@ -236,27 +236,28 @@ githubRelease {
   overwrite {
     def result = null
     new SwingBuilder().edt {
-    dialog(modal: true,
-      title: 'Overwrite Existing',
-      alwaysOnTop: true,
-      resizable: false,
-      locationRelativeTo: null,
-      pack: true,
-      show: true
-    ) {
-      vbox {
-        label(text: 'An existing Github release has been found. Would you like to delete it?')
-        button(defaultButton: true, text: 'Yes', actionPerformed: {
-          result = true
-          dispose()
-        })
-        button(text: 'No', actionPerformed: {
-          result = false
-          dispose()
-        })
+      dialog(modal: true,
+        title: 'Overwrite Existing',
+        alwaysOnTop: true,
+        resizable: false,
+        locationRelativeTo: null,
+        pack: true,
+        show: true
+      ) {
+        vbox {
+          label(text: 'An existing Github release has been found. Would you like to delete it?')
+          button(defaultButton: true, text: 'Yes', actionPerformed: {
+            result = true
+            dispose()
+          })
+          button(text: 'No', actionPerformed: {
+            result = false
+            dispose()
+          })
+        }
       }
     }
-  return result
+    return result
   }
 
 }
