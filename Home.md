@@ -232,7 +232,7 @@ This field is used to determine if any existing releases should be overwritten o
 ```groovy
 githubRelease {
   overwrite true
-
+  <!-- 
   overwrite {
     def result = null
     new SwingBuilder().edt {
@@ -259,7 +259,7 @@ githubRelease {
     }
     return result
   }
-
+  -->
 }
 ```
 
