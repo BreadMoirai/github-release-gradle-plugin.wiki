@@ -13,7 +13,7 @@
 - [releaseAssets](#releaseassets)  
 - [overwrite](#overwrite)  
 - [allowUploadToExisting](#allowUploadToExisting)  (since 2.2.2)
-
+- [apiEndpoint](#apiEndpoint) (since 2.2.6)
 [Examples](#examples)
 
 For every field, it may be set using any of the following methods
@@ -214,6 +214,14 @@ This field is mutually exclusive to [`overwrite`](#overwrite). If a release alre
 ```groovy
 githubRelease {
   allowUploadToExisting true
+}
+```
+
+## apiEndpoint
+This field sets the api endpoint for github http requests. This is for github enterprise users.
+```groovy
+githubRelease {
+  apiEndpoint "http(s)://$hostname/api/v3"
 }
 ```
 
