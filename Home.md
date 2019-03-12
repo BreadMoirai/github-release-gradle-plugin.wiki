@@ -14,6 +14,7 @@
 - [overwrite](#overwrite)  
 - [allowUploadToExisting](#allowUploadToExisting)  (since 2.2.2)
 - [apiEndpoint](#apiEndpoint) (since 2.2.6)  
+
 [Examples](#examples)
 
 For every field, it may be set using any of the following methods
