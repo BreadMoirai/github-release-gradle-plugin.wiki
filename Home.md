@@ -150,10 +150,15 @@ githubRelease {
 ```
 
 ### changelog
-`executable` is set to `'git'` by default as the changelog makes a call to `git rev-list` to retrieve a list of past commits. If the `git` executable is not available in the Path, the path to the executable must be set.  
-`currentCommit` identifies the most recent commit tied to this release. By default, it is set to `'Head'`.  
-`lastCommit` identifies the oldest commit that should be included. By default, this will make a call to the Github API and look for the most recent release before the current one and use that release's targetCommitish.  
-`options` is a list of strings that is passed to the `git rev-list` command. By default, this is set as `["--format=oneline", "--abbrev-commit", "--max-count=50"]`
+A method `changelog()` is provided that returns a `Provider<String>` which extends [`Callable<String>`](https://docs.oracle.com/en/java/javase/13/docs/api/java.base/java/util/concurrent/Callable.html)  
+This will make a commandline call to `git rev-list` to get a list of commits.  
+A block can be passed to changelog to configure the git call.
+The parameters are as follows  
+ - `executable` is set to `'git'` by default. If the `git` executable is not available in the Path, a path to an executable must be set.  
+ - `currentCommit` identifies the most recent commit tied to this release. By default, it is set to `'Head'`.  
+ - `lastCommit` identifies the oldest commit that should be included. By default, this will make a call to the Github API and look for the most recent release before the current one and uses the commit from that release's tag.  
+ - `options` is a list of strings that is passed to the `git rev-list` command. By default, this is set as `["--format=oneline", "--abbrev-commit", "--max-count=50"]`  
+Some examples are shown as follows.
 ```groovy
 githubRelease {
   body changelog {
