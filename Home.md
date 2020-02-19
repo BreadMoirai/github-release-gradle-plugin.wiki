@@ -158,6 +158,7 @@ The parameters are as follows
  - `currentCommit` identifies the most recent commit tied to this release. By default, it is set to `'Head'`.  
  - `lastCommit` identifies the oldest commit that should be included. By default, this will make a call to the Github API and look for the most recent release before the current one and uses the commit from that release's tag.  
  - `options` is a list of strings that is passed to the `git rev-list` command. By default, this is set as `["--format=oneline", "--abbrev-commit", "--max-count=50"]`  
+
 Some examples are shown as follows.
 ```groovy
 githubRelease {
