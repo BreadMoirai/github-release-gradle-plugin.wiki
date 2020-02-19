@@ -13,6 +13,7 @@
 - [releaseAssets](#releaseassets)  
 - [overwrite](#overwrite)  
 - [allowUploadToExisting](#allowUploadToExisting)  (since 2.2.2)
+- [dryRun](#dryRun)  (since 2.2.11)
 - [apiEndpoint](#apiEndpoint) (since 2.2.6)  
 
 [Examples](#examples)
@@ -169,6 +170,16 @@ githubRelease {
       .map{ "- $it" }
       .collect(Collectors.joining('\n', '## Changelog\n', ''))
   }
+
+  body { """\
+# Release $version
+
+blah blah blah  
+
+## Change Log
+${changelog().call().replace('\n','\n - ')}
+""" }
+
 }
 ```
 
@@ -215,6 +226,15 @@ This field is mutually exclusive to [`overwrite`](#overwrite). If a release alre
 ```groovy
 githubRelease {
   allowUploadToExisting true
+}
+```
+
+## dryRun
+You can set this field to true to show what would happen when the task is run. This will show extra information for debugging and will show what your release will look like as well as what files will be uploaded.
+This option will still make api calls to read information about your repo but will not modify the repo.
+```groovy
+githubRelease {
+  dryRun true
 }
 ```
 
