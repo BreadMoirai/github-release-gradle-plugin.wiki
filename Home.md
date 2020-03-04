@@ -14,7 +14,8 @@
 - [overwrite](#overwrite)  
 - [allowUploadToExisting](#allowUploadToExisting)  (since 2.2.2)
 - [dryRun](#dryRun)  (since 2.2.11)
-- [apiEndpoint](#apiEndpoint) (since 2.2.6)  
+- [apiEndpoint](#apiEndpoint) (since 2.2.6)
+- [client](#client) (since 2.2.12)  
 
 [Examples](#examples)
 
@@ -249,6 +250,16 @@ This field sets the api endpoint for github http requests. This is for github en
 ```groovy
 githubRelease {
   apiEndpoint "http(s)://$hostname/api/v3"
+}
+```
+
+## client
+This field allows you to modify the client used for HTTP requests. If your file takes too long to upload, you may consider increasing the time allotted.
+```groovy
+githubRelease {
+  client new OkHttpClient.Builder()
+	.writeTimeout(5, TimeUnit.Minutes)
+	.build()
 }
 ```
 
