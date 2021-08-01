@@ -1,7 +1,7 @@
 # Recipes
 
 ### Minimal configuration
-```groovy
+```gradle
 githubRelease {
   token getProperty('github.token')
   FilenameFilter filter = { dir, filename -> filename.contains(project.version) }
@@ -10,7 +10,7 @@ githubRelease {
 ```
 
 ### Splitting the release process into multiple tasks
-```
+```gradle
 
 import com.github.breadmoirai.githubreleaseplugin.GithubReleaseTask
 
@@ -44,3 +44,4 @@ tasks.withType(GithubReleaseTask) {
     repo 'TestRepo'
     token project.findProperty('github.token') ?: ''
 }
+```
