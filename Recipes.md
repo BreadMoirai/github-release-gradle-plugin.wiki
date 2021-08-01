@@ -35,7 +35,7 @@ task githubUploadTestFiles(type: GithubReleaseTask) {
 }
 
 tasks.githubRelease {
-    dependsOn tasks.named("githubUploadTestFiles")
+    dependsOn githubUploadTestFiles
     draft = false
 }
 
