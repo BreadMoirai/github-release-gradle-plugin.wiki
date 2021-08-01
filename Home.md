@@ -192,10 +192,10 @@ ${changelog().call().replace('\n','\n - ')}
 
 ## draft
 A boolean to mark this release as a draft or not.
-By default, this value is set to `false`.
+By default, this value is set to `true`. If this value is set to `false`, the task will perform all other actions applicable (create release, upload assets) and then attempt to publish the release by setting draft to `false`
 ```groovy
 githubRelease {
-  draft false
+  draft true
 }
 ```
 
@@ -260,15 +260,5 @@ githubRelease {
   client new OkHttpClient.Builder()
 	.writeTimeout(5, TimeUnit.Minutes)
 	.build()
-}
-```
-
-# Examples
-Minimal configuration
-```groovy
-githubRelease {
-  token getProperty('github.token')
-  FilenameFilter filter = { dir, filename -> filename.contains(project.version) }
-  releaseAssets = jar.destinationDir.listFiles filter 
 }
 ```
