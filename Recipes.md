@@ -45,3 +45,14 @@ tasks.withType(GithubReleaseTask) {
     token project.findProperty('github.token') ?: ''
 }
 ```
+
+### Mutliple Release Tasks
+```gradle
+task githubRelease(type: GithubReleaseTask) {
+    ....
+}
+
+task otherGithubRelease(type: GithubReleaseTask) {
+   ....
+}
+```
