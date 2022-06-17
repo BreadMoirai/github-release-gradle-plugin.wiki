@@ -7,6 +7,7 @@
 - [tagName](#tagname)  
 - [targetCommitish](#targetcommitish)  
 - [releaseName](#releasename)  
+- [generateReleaseNotes](#generatereleasenotes)  
 - [body](#body)  
 - [draft](#draft)  
 - [prerelease](#prerelease)  
@@ -133,10 +134,28 @@ githubRelease {
 }
 ```
 
+## generateReleaseNotes
+
+Use the GitHub generated release notes for the given release.
+This can be customized with a `.github/release.yml` file in your repo.
+More information can be found on the [GitHub Docs](https://docs.github.com/en/repositories/releasing-projects-on-github/automatically-generated-release-notes#configuring-automatically-generated-release-notes).
+
+`generateReleaseNotes: true` will use other properties in the following ways:
+- If a `releaseName` is not provided one will be generated based on the tag. 
+- If a `body` is provided it will be pre-pended to the auto generated notes.
+
+By default, this value is false.
+```groovy
+githubRelease {
+  generateReleaseNotes false
+  generateReleaseNotes true
+}
+```
+
 ## body
 The body of the release.
 By default, this is empty.
-However, we provide a [changelog](#changelog) that attempts to retrieve the list of commits ranging from the most current to the release prior to this one.
+However, we provide a [changelog()](#changelog) that attempts to retrieve the list of commits ranging from the most current to the release prior to this one.
 ```groovy
 githubRelease {
   body 'Hello world!'
@@ -144,6 +163,7 @@ githubRelease {
   body = 'Hello world!'
   setBody('Hello world!')
 
+  body changelog()
   body changelog {
     ...
   }
