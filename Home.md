@@ -7,7 +7,7 @@
 - [tagName](#tagname)  
 - [targetCommitish](#targetcommitish)  
 - [releaseName](#releasename)  
-- [generateReleaseNotes](#generatereleasenotes)  
+- [generateReleaseNotes](#generatereleasenotes). (since 2.4.1)
 - [body](#body)  
 - [draft](#draft)  
 - [prerelease](#prerelease)  
